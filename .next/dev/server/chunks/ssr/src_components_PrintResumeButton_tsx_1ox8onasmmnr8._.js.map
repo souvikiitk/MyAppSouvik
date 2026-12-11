@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/souviksarkar/Projects/Portfolio%206/src/components/PrintResumeButton.tsx"],"sourcesContent":["\"use client\";\n\nimport { Printer } from \"lucide-react\";\n\nexport function PrintResumeButton() {\n  return (\n    <button\n      type=\"button\"\n      onClick={() => window.print()}\n      className=\"ps-btn-primary text-[16px]\"\n    >\n      <Printer className=\"h-4 w-4\" aria-hidden=\"true\" />\n      <span>Print / Save as PDF</span>\n    </button>\n  );\n}\n"],"names":["PrintResumeButton","type","onClick","window","print","className"],"mappings":";;;;;AAEA;AAFA;;;AAIO,SAASA;IACd,qBACE,8OAAC;QACCC,MAAK;QACLC,SAAS,IAAMC,OAAOC,KAAK;QAC3BC,WAAU;;0BAEV,8OAAC,oNAAO;gBAACA,WAAU;gBAAU,eAAY;;;;;;0BACzC,8OAAC;0BAAK;;;;;;;;;;;;AAGZ"}}]
+}

@@ -1,0 +1,601 @@
+@import "tailwindcss";
+
+:root {
+  --font-sst-display: "Roboto";
+  --font-sst-body: "Inter";
+
+  /* PlayStation Design System Tokens */
+  --ps-primary: #0070d1;
+  --ps-primary-pressed: #0064b7;
+  --ps-primary-active: #004d8d;
+  --ps-on-primary: #ffffff;
+  --ps-link-light: #0064b7;
+  --ps-link-dark: #53b1ff;
+
+  --ps-ink: #000000;
+  --ps-ink-deep: #121314;
+  --ps-ink-elevated: #181818;
+  --ps-charcoal: #1f2024;
+  --ps-body-light: rgba(0, 0, 0, 0.6);
+  --ps-mute-light: #6b6b6b;
+  --ps-ash-light: #cccccc;
+
+  --ps-body-dark: rgba(255, 255, 255, 0.7);
+  --ps-mute-dark: rgba(229, 229, 229, 0.55);
+  --ps-ash-dark: rgba(229, 229, 229, 0.2);
+
+  --ps-canvas-light: #ffffff;
+  --ps-surface-soft: #f3f3f3;
+  --ps-surface-card: #f5f7fa;
+  --ps-surface-filter: rgba(245, 247, 250, 0.3);
+
+  --ps-canvas-dark: #000000;
+  --ps-surface-dark-elevated: #121314;
+  --ps-surface-dark-card: #181818;
+
+  --ps-hairline-light: #f3f3f3;
+  --ps-hairline-dark: rgba(229, 229, 229, 0.2);
+
+  --ps-on-dark: #ffffff;
+  --ps-on-dark-mute: #cccccc;
+  --ps-warning: #c81b3a;
+
+  --ps-plus-gold-start: #ffce21;
+  --ps-plus-gold-mid: #f5a623;
+  --ps-plus-gold-end: #ee8e00;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 96px;
+    font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+    background-color: var(--ps-canvas-dark);
+    color: var(--ps-on-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.1px;
+    overflow-x: clip;
+  }
+
+  /* Strictly maintain SST-substitute sans-serif without italics or monospace */
+  em,
+  i,
+  code,
+  pre,
+  kbd {
+    font-style: normal;
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ps-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Typography Hierarchy (PlayStation DESIGN.md)
+   ========================================================================== */
+.type-display-xl {
+  font-family: var(--font-sst-display), Arial, Helvetica, sans-serif;
+  font-size: clamp(28px, 4.2vw, 54px);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: -0.1px;
+}
+
+.type-display-lg {
+  font-family: var(--font-sst-display), Arial, Helvetica, sans-serif;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: 0.1px;
+}
+
+.type-display-md {
+  font-family: var(--font-sst-display), Arial, Helvetica, sans-serif;
+  font-size: clamp(24px, 2.6vw, 35px);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.type-heading-xl {
+  font-family: var(--font-sst-display), Arial, Helvetica, sans-serif;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: 0.1px;
+}
+
+.type-heading-lg {
+  font-family: var(--font-sst-display), Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: 0.1px;
+}
+
+.type-heading-md {
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.type-body-md {
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+}
+
+.type-body-strong {
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.4px;
+}
+
+.type-body-sm {
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.type-caption-md {
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.type-caption-sm {
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.type-button-lg {
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.45px;
+}
+
+.type-button-md {
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.324px;
+}
+
+/* ==========================================================================
+   Three-Canvas Section Band Rhythm (96px -> 64px -> 48px)
+   ========================================================================== */
+.ps-band {
+  padding-block: 48px;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .ps-band {
+    padding-block: 64px;
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ps-band {
+    padding-block: 96px;
+    padding-inline: 48px;
+  }
+}
+
+.ps-container {
+  max-width: 1280px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* ==========================================================================
+   PlayStation Component Primitives (No resting drop shadows)
+   ========================================================================== */
+.ps-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  background-color: var(--ps-primary);
+  color: var(--ps-on-primary);
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.45px;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.ps-btn-primary:active {
+  background-color: var(--ps-primary-pressed);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.ps-btn-secondary-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--ps-on-dark);
+  border: 1px solid var(--ps-hairline-dark);
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.45px;
+  cursor: pointer;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.ps-btn-secondary-dark:active {
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.ps-btn-secondary-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--ps-ink);
+  border: 1px solid var(--ps-ash-light);
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.45px;
+  cursor: pointer;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.ps-btn-secondary-light:active {
+  background-color: var(--ps-surface-soft);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.ps-card-interactive:active {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+/* ==========================================================================
+   PS Plus Gold Top Accent (Reserved strictly for Achievements spotlight banner)
+   ========================================================================== */
+.ps-plus-gold-bar {
+  background: linear-gradient(
+    90deg,
+    var(--ps-plus-gold-start) 0%,
+    var(--ps-plus-gold-mid) 50%,
+    var(--ps-plus-gold-end) 100%
+  );
+}
+
+.ps-on-playstation-gradient {
+  background: linear-gradient(
+    180deg,
+    var(--ps-surface-dark-elevated) 0%,
+    var(--ps-canvas-dark) 100%
+  );
+}
+
+/* ==========================================================================
+   Accessible Carousel Track & Scroll Snap (Modern Web Guidance)
+   ========================================================================== */
+.ps-carousel-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+  padding-bottom: 4px;
+}
+
+.ps-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ps-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.ps-carousel-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .ps-carousel-slide {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ps-carousel-slide {
+    flex: 0 0 calc((100% - 48px) / 3);
+  }
+}
+
+@media (min-width: 1360px) {
+  .ps-carousel-slide {
+    flex: 0 0 calc((100% - 72px) / 4);
+  }
+}
+
+/* ==========================================================================
+   Native <details> Accordion Smooth Animation (Modern Web Guidance)
+   ========================================================================== */
+.ps-details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.ps-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.ps-details summary .ps-chevron {
+  transition: transform 0.2s ease;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.ps-details[open] > summary .ps-chevron {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ps-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size 0.3s ease-in-out, content-visibility 0.3s ease-in-out allow-discrete;
+  }
+
+  .ps-details:not([open])::details-content {
+    block-size: 0;
+  }
+}
+
+/* ==========================================================================
+   Native <dialog> Swipeable Navigation Drawer (Modern Web Guidance)
+   ========================================================================== */
+.ps-drawer {
+  --drawer-width: min(20rem, 84dvw, calc(100dvw - 24px));
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.ps-drawer::backdrop {
+  background: #000000;
+  opacity: 0.65;
+}
+
+.ps-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.ps-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ps-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.ps-drawer-scroller::after {
+  content: "";
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.ps-drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100svh;
+  background: var(--ps-canvas-dark);
+  color: var(--ps-on-dark);
+  border-right: 1px solid var(--ps-hairline-dark);
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scrollbar-width: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .ps-drawer {
+    timeline-scope: --ps-drawer-fade;
+    animation: ps-fade-drawer-backdrop linear both;
+    animation-timeline: --ps-drawer-fade;
+  }
+
+  .ps-drawer-scroller {
+    scroll-timeline: --ps-drawer-fade x;
+  }
+
+  .ps-drawer::backdrop {
+    opacity: calc(var(--drawer-backdrop) * 0.72);
+  }
+
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes ps-fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+   Scroll-Driven Reveal Animation (Modern Web Guidance - Compositor Safe)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes ps-chapter-enter {
+      from {
+        opacity: 0.25;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .ps-reveal {
+      animation: ps-chapter-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+/* ==========================================================================
+   Form Input Validation (:user-invalid after interaction)
+   ========================================================================== */
+.ps-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background-color: var(--ps-canvas-light);
+  color: var(--ps-ink);
+  border: 1px solid var(--ps-ash-light);
+  font-family: var(--font-sst-body), Arial, Helvetica, sans-serif;
+  font-size: max(1rem, 18px);
+  line-height: 1.5;
+  transition: border-color 120ms ease;
+}
+
+.ps-input:focus {
+  outline: none;
+  border: 2px solid var(--ps-primary);
+  padding: 11px 15px;
+}
+
+.ps-input:user-invalid,
+.ps-input[aria-invalid="true"] {
+  border-color: var(--ps-warning);
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Print Stylesheet for /resume Save-as-PDF
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+  }
+}
